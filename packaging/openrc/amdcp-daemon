@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+# OpenRC service for amdcp-daemon (Gentoo, Alpine, Artix, ...).
+
+name="amdcp-daemon"
+description="AMD Control Panel daemon (applies CPU/GPU settings)"
+command="@BINDIR@/amdcp-daemon"
+supervisor="supervise-daemon"
+respawn_delay=2
+output_log="/var/log/amdcp-daemon.log"
+error_log="/var/log/amdcp-daemon.log"
+
+depend() {
+    need dbus
+    after modules
+}
+
+start_pre() {
+    checkpath --directory --mode 0755 /etc/amdcp /var/lib/amdcp
+}

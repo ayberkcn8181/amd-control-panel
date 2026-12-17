@@ -1,0 +1,5 @@
+#!/bin/sh
+# runit service for amdcp-daemon (Void Linux, Artix-runit).
+sv check dbus >/dev/null || exit 1
+mkdir -p /etc/amdcp /var/lib/amdcp
+exec @BINDIR@/amdcp-daemon 2>&1

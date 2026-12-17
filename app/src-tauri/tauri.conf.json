@@ -1,0 +1,90 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "amdcp",
+  "mainBinaryName": "amdcp",
+  "version": "0.2.0",
+  "identifier": "io.github.amdcp.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist",
+    "beforeBundleCommand": "cargo build --release -p amdcp-daemon"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "AMD Control Panel",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 980,
+        "minHeight": 640,
+        "backgroundColor": "#0f0f11"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "rpm",
+      "deb",
+      "appimage"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png"
+    ],
+    "category": "Utility",
+    "shortDescription": "Control panel for AMD Radeon GPUs and Ryzen CPUs",
+    "linux": {
+      "rpm": {
+        "files": {
+          "/usr/bin/amdcp-daemon": "../../target/release/amdcp-daemon",
+          "/usr/lib/systemd/system/amdcp-daemon.service": "../../packaging/systemd/amdcp-daemon.service",
+          "/usr/lib/systemd/system/amdcp-resume.service": "../../packaging/systemd/amdcp-resume.service",
+          "/usr/share/dbus-1/system.d/io.github.amdcp.Daemon.conf": "../../packaging/dbus/io.github.amdcp.Daemon.conf",
+          "/usr/share/polkit-1/actions/io.github.amdcp.policy": "../../packaging/polkit/io.github.amdcp.policy",
+          "/usr/share/doc/amdcp/README.md": "../../README.md",
+          "/usr/share/doc/amdcp/49-amdcp-wheel.rules.example": "../../packaging/polkit/49-amdcp-wheel.rules"
+        },
+        "desktopTemplate": "../../packaging/linux/amdcp.desktop",
+        "postInstallScript": "../../packaging/linux/postinstall.sh",
+        "preRemoveScript": "../../packaging/linux/preremove.sh",
+        "postRemoveScript": "../../packaging/linux/postremove.sh",
+        "recommends": [
+          "ryzenadj"
+        ],
+        "depends": [
+          "polkit"
+        ]
+      },
+      "deb": {
+        "files": {
+          "/usr/bin/amdcp-daemon": "../../target/release/amdcp-daemon",
+          "/usr/lib/systemd/system/amdcp-daemon.service": "../../packaging/systemd/amdcp-daemon.service",
+          "/usr/lib/systemd/system/amdcp-resume.service": "../../packaging/systemd/amdcp-resume.service",
+          "/usr/share/dbus-1/system.d/io.github.amdcp.Daemon.conf": "../../packaging/dbus/io.github.amdcp.Daemon.conf",
+          "/usr/share/polkit-1/actions/io.github.amdcp.policy": "../../packaging/polkit/io.github.amdcp.policy",
+          "/usr/share/doc/amdcp/README.md": "../../README.md",
+          "/usr/share/doc/amdcp/49-amdcp-wheel.rules.example": "../../packaging/polkit/49-amdcp-wheel.rules"
+        },
+        "desktopTemplate": "../../packaging/linux/amdcp.desktop",
+        "postInstallScript": "../../packaging/linux/postinstall.sh",
+        "preRemoveScript": "../../packaging/linux/preremove.sh",
+        "postRemoveScript": "../../packaging/linux/postremove.sh",
+        "recommends": [
+          "ryzenadj"
+        ],
+        "depends": [
+          "polkitd | policykit-1"
+        ]
+      }
+    },
+    "longDescription": "Monitoring and tuning for AMD Radeon GPUs and Ryzen CPUs on Linux, with a privileged D-Bus service, polkit authorization, LACT and power-profiles-daemon integration."
+  }
+}

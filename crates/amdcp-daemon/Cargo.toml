@@ -1,0 +1,16 @@
+[package]
+name = "amdcp-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Privileged D-Bus service that applies AMD CPU/GPU settings"
+
+[dependencies]
+amdcp-core = { path = "../amdcp-core" }
+serde.workspace = true
+serde_json.workspace = true
+toml = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "process", "fs"] }
+zbus = { version = "6", default-features = false, features = ["tokio", "proxy", "service"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

@@ -1,0 +1,10 @@
+#!/bin/sh
+# elogind system-sleep hook: re-apply amdcp settings after resume on
+# systems without systemd (firmware resets power limits on suspend).
+[ "$1" = post ] || exit 0
+if command -v rc-service >/dev/null 2>&1; then
+    rc-service amdcp-daemon restart >/dev/null 2>&1
+elif command -v sv >/dev/null 2>&1; then
+    sv restart amdcp-daemon >/dev/null 2>&1
+fi
+exit 0

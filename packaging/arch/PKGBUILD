@@ -1,0 +1,51 @@
+# Maintainer: amdcp contributors
+#
+# Builds amdcp from this source tree:
+#   git clone https://github.com/ayberkcn8181/amd-control-panel
+#   cd amd-control-panel/packaging/arch && makepkg -si
+pkgname=amdcp
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Control panel for AMD Radeon GPUs and Ryzen CPUs (GUI + privileged D-Bus daemon)"
+arch=('x86_64')
+url="https://github.com/ayberkcn8181/amd-control-panel"
+license=('GPL-3.0-or-later')
+depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'polkit' 'dbus' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
+makedepends=('rust' 'npm' 'nodejs' 'pkgconf')
+optdepends=(
+    'ryzenadj: APU power limits (STAPM/PPT/Tctl) on mobile Ryzen'
+    'lact: GPU settings are applied through LACT when it runs'
+    'power-profiles-daemon: power profile switching shared with the desktop'
+)
+install=amdcp.install
+options=('!lto' '!debug')
+
+# The package is built from the checkout that contains this PKGBUILD.
+_root="$(realpath "${startdir}/../..")"
+
+prepare() {
+    cd "${_root}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+    npm --prefix app ci --no-fund --no-audit
+}
+
+build() {
+    cd "${_root}"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR="${_root}/target"
+    npm --prefix app run build
+    cargo build --frozen --release -p amdcp-daemon
+    # custom-protocol embeds the built frontend instead of loading the dev server.
+    cargo build --frozen --release -p amdcp-app --features tauri/custom-protocol
+}
+
+check() {
+    cd "${_root}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo test --frozen --release -p amdcp-core -p amdcp-daemon
+}
+
+package() {
+    cd "${_root}"
+    DESTDIR="${pkgdir}" PREFIX=/usr INIT=systemd ./packaging/install.sh --no-build
+}

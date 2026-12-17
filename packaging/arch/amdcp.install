@@ -1,0 +1,16 @@
+# Arch convention: services are not enabled automatically.
+post_install() {
+    dbus-send --system --type=method_call --dest=org.freedesktop.DBus / org.freedesktop.DBus.ReloadConfig 2>/dev/null || true
+    echo ":: Start the daemon:  sudo systemctl enable --now amdcp-daemon.service amdcp-resume.service"
+    echo ":: Optional, apply without a password prompt (wheel members):"
+    echo "::   sudo cp /usr/share/doc/amdcp/49-amdcp-wheel.rules.example /etc/polkit-1/rules.d/49-amdcp-wheel.rules"
+}
+
+post_upgrade() {
+    systemctl daemon-reload 2>/dev/null || true
+    systemctl try-restart amdcp-daemon.service 2>/dev/null || true
+}
+
+pre_remove() {
+    systemctl disable --now amdcp-daemon.service amdcp-resume.service 2>/dev/null || true
+}

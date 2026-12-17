@@ -1,0 +1,7 @@
+// Optional: let members of the `wheel` group in an active local session apply
+// settings without a password prompt. Installed only with `install.sh --no-password`.
+polkit.addRule(function (action, subject) {
+    if (action.id == "io.github.amdcp.apply" && subject.local && subject.active && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

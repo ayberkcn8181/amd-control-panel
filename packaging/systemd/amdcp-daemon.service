@@ -1,0 +1,27 @@
+[Unit]
+Description=AMD Control Panel daemon (applies CPU/GPU settings)
+Documentation=file:///usr/share/doc/amdcp/README.md
+After=dbus.service systemd-modules-load.service
+# Restart after resume so ryzenadj/sysfs settings that firmware reset are re-applied.
+Wants=dbus.service
+
+[Service]
+Type=dbus
+BusName=io.github.amdcp.Daemon
+ExecStart=/usr/bin/amdcp-daemon
+Restart=on-failure
+RestartSec=2
+
+# The daemon only needs sysfs, /dev/mem (ryzenadj) and its config directory.
+ProtectHome=yes
+ProtectSystem=full
+ReadWritePaths=/etc/amdcp
+ConfigurationDirectory=amdcp
+StateDirectory=amdcp
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictRealtime=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

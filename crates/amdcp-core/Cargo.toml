@@ -1,0 +1,13 @@
+[package]
+name = "amdcp-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Hardware abstraction for AMD GPUs (amdgpu) and Ryzen CPUs on Linux"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

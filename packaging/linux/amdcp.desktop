@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=AMD Control Panel
+GenericName=Hardware Control Panel
+GenericName[tr]=Donanım Kontrol Paneli
+Comment=Monitor and tune AMD Radeon GPUs and Ryzen CPUs
+Comment[tr]=AMD Radeon ekran kartlarını ve Ryzen işlemcileri izleyin ve ayarlayın
+Exec={{exec}}
+Icon={{icon}}
+StartupWMClass={{exec}}
+Categories={{categories}}
+Keywords=amd;radeon;ryzen;gpu;cpu;overclock;undervolt;tdp;power;
+Terminal=false
